@@ -1,11 +1,11 @@
-# default-project-template
+# Code buddy says
 
-![default-project-template](banner.png)
+![Code buddy says](banner.png)
 
-Find the project online at [projects.raspberrypi.org/en/projects/default-project-template](https://projects.raspberrypi.org/en/projects/default-project-template)
+Find the project online at [projects.raspberrypi.org/en/projects/code-buddy](https://projects.raspberrypi.org/en/projects/code-buddy)
 
 ## Resources
-For project materials and solutions, see [en/resources](https://github.com/raspberrypilearning/default-project-template/tree/master/en/resources) and [en/solutions](https://github.com/raspberrypilearning/default-project-template/tree/master/en/solutions).
+For project materials and solutions, see [en/resources](https://github.com/raspberrypilearning/code-buddy/tree/master/en/resources) and [en/solutions](https://github.com/raspberrypilearning/code-buddy/tree/master/en/solutions).
 
 ## Contributing
 See [CONTRIBUTING.md](CONTRIBUTING.md)

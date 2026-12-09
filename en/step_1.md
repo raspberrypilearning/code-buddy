@@ -1,45 +1,30 @@
-## What you will make
-OR
-## What you will do - change meta if you use this
+## Watch me
 
-A brief description - one or two sentences. 
- 
---- print-only ---
+Code Buddy shows you a move. Each move is one of its costumes.
 
-![ALT TEXT](images/IMAGE.png)
+The starter project is open beside these instructions, with the Code Buddy sprite ready to use.
 
---- /print-only ---
+## Step 1
 
---- no-print ---
+Click on the **Code Buddy** sprite, then the **Costumes** tab.
 
-[Editor embed](https://editor.raspberrypi.org/en/embed/viewer/project-slug)
+Costumes 2 to 5 are the moves: `wave`, `blink`, `jump` and `dance`.
 
---- /no-print ---
+## Step 2
 
---- no-print ---
+Click the **Code** tab. Make Code Buddy pick a random move.
 
-Video embed
+```blocks3
+when green flag clicked
+forever
+say [Watch me!] for (1) seconds
+switch costume to (pick random (2) to (5))
+wait (1) seconds
+switch costume to (normal v)
+say [Your turn!]
+end
+```
 
-<video width="640" height="360" controls>
-<source src="images/videoname.mp4" type="video/mp4">
-</video>
+## Now run your code
 
-Youtube embed 
-<html>
-<div style="position: relative; overflow: hidden; padding-top: 56.25%;">
-<iframe style="position: absolute; top: 0; left: 0; right: 0; width: 100%; height: 100%; border: none;" src="https://www.youtube.com/embed/XXXXXXXXX?rel=0&cc_load_policy=1" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share">
-</iframe>
-</div><br>
-</html>
-
-Scratch embed
-<div class="scratch-preview">
- <iframe allowtransparency="true" width="485" height="402" src="https://scratch.mit.edu/projects/embed/XXXXXXXXX/?autostart=false" frameborder="0"></iframe>
-</div>
-
---- /no-print ---
-
-### You will need:
-- a
-- b
-- c
+Click the **Green Flag**. Code Buddy keeps doing random moves.

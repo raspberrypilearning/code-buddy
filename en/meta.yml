@@ -1,15 +1,26 @@
-title: Project title in sentence case
+title: Code buddy says
 hero_image: images/banner.png
-description: A short description of the project
+description: Watch Code Buddy do a move, then click the button to copy it
 listed: false
-landing: false
+landing: true
 pdf: false
 steps:
-  - title: What you will make
-  - title: Step title
+  - title: Watch me
     completion:
-      - engaged      
-  - title: Challenge
+      - engaged
+  - title: Remember the move
+  - title: Make a wave button
+  - title: Press the button
+  - title: Copy the wave
+  - title: More buttons
+  - title: Copy more moves
+  - title: Wait for your turn
+  - title: Check the move
+  - title: Keep score
+  - title: Add sounds
+    completion:
+      - internal
+  - title: Challenges
     challenge: true
     completion:
       - external

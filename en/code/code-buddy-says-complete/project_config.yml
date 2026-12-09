@@ -1,0 +1,4 @@
+name: "Code buddy says"
+identifier: "code-buddy-says-complete"
+type: 'code_editor_scratch'
+build: true
