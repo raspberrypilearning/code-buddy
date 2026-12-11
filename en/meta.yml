@@ -1,23 +1,26 @@
 title: Code buddy says
 hero_image: images/banner.png
-description: Watch Code Buddy do a move, then click the button to copy it
+description: Watch Code Buddy's moves, then copy them in the right order
 listed: false
 landing: true
 pdf: false
 steps:
-  - title: Watch me
+  - title: Make a move block
     completion:
       - engaged
-  - title: Remember the move
-  - title: Make a wave button
-  - title: Press the button
-  - title: Copy the wave
+  - title: Add more moves
+  - title: Set up the moves
+  - title: Perform the moves
+  - title: Code Buddy's turn
+  - title: Add a wave button
+  - title: Make the button work
+  - title: Your turn
+  - title: Show your moves
+  - title: Check the moves
   - title: More buttons
-  - title: Copy more moves
-  - title: Wait for your turn
-  - title: Check the move
   - title: Keep score
-  - title: Add sounds
+  - title: Record your sounds
+  - title: Play your sounds
     completion:
       - internal
   - title: Challenges

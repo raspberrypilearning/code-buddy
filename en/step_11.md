@@ -1,36 +1,30 @@
-## Add sounds
+## More buttons
 
-Give Code Buddy a voice. The sounds are in the **Sounds** tab.
+Make a button for each move.
+
+## Step 1
+
+Right-click on the **Wave** sprite and click **duplicate**. Do this three times.
+
+## Step 2
+
+Rename the new sprites `Jump`, `Blink` and `Dance`. Change the text on each button to match.
+
+## Step 3
+
+Drag the buttons into a row. In each button's code, change `wave` to the button's move.
 
 ```blocks3
-when green flag clicked
-forever
-+play sound (watch me v)
-say [Watch me!] for (1) seconds
-switch costume to (pick random (2) to (5))
-set [buddy move v] to (costume [name v])
-wait (1) seconds
-switch costume to (normal v)
-+play sound (your turn v)
-say [Your turn!]
-set [move v] to []
-wait until <not <(move) = []>>
-if <(move) = (buddy move)> then
-+play sound (thats it v)
-say [Yes!] for (1) seconds
-change [score v] by (1)
-else
-+play sound (ooopsie v)
-say (join [Oops! I did ] (buddy move))
-stop [this script v]
-end
+when this sprite clicked
+set size to (100) %
+if <<(accepting moves) = [1]> and <(length of [player_moves v]) < (length of [buddy_moves v])>> then
+add [jump] to [player_moves v]
+change size by (10)
+play sound (Pop v) until done
+change size by (-10)
 end
 ```
 
-> [!TIP]
->
-> You can record your own sounds. Click the **Sounds** tab, hover over **Choose a Sound** and click **Record**.
-
 ## Now run your code
 
-Play the game. Code Buddy talks to you.
+Play the game. Copy Code Buddy's moves with all four buttons.

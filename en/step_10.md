@@ -1,36 +1,28 @@
-## Keep score
+## Check the moves
 
-Count how many moves the player gets right.
+Check if the player copied Code Buddy's moves.
 
-## Step 1
+You're still working on the **Code Buddy** sprite.
 
-Make a variable called `score`{:class="block3variables"} for all sprites. Leave its checkbox ticked so the player can see it.
-
-## Step 2
-
-Set `score`{:class="block3variables"} to `0` at the start.
+If the moves match, Code Buddy has another turn. If not, the game starts again.
 
 ```blocks3
-when green flag clicked
-+set [score v] to [0]
-set [move v] to []
-switch costume to (normal v)
-```
-
-## Step 3
-
-Add 1 to `score`{:class="block3variables"} for a right move.
-
-```blocks3
-if <(move) = (buddy move)> then
-say [Yes!] for (1) seconds
-+change [score v] by (1)
+when I receive [player turn v]
+delete all of [player_moves v]
+set [accepting moves v] to [1]
+say [You try] for (1) seconds
+wait until <(length of [buddy_moves v]) = (length of [player_moves v])>
+set [accepting moves v] to [0]
+perform_moves [player] :: custom
++if <(buddy_moves :: list) = (player_moves :: list)> then
+say [Well done] for (1) seconds
+broadcast (buddy turn v)
 else
-say (join [Oops! I did ] (buddy move))
-stop [this script v]
+say [You went wrong. Try again] for (2) seconds
+broadcast (start v)
 end
 ```
 
 ## Now run your code
 
-Copy Code Buddy's moves. Your score goes up each time you get one right.
+Copy Code Buddy's wave. Code Buddy adds another move each time you get it right.

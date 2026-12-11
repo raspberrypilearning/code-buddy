@@ -1,25 +1,33 @@
-## Press the button
+## Perform the moves
 
-When the player clicks the button, it moves down a little and pops.
+Make a block that does every move in Code Buddy's list.
+
+You're still working on the **Code Buddy** sprite.
 
 ## Step 1
 
-Make a variable called `move`{:class="block3variables"} for all sprites. Untick its checkbox.
+Make a variable called `move`{:class="block3variables"} for all sprites. Untick it.
+
+![The Make a Variable button in Scratch.](images/make-a-variable.png){:width="250px"}
 
 ## Step 2
 
-Set `move`{:class="block3variables"} to `wave` when the button is clicked. Then make the button move down and back up.
+Click **Make a Block**. Name the block `perform_moves`, add an input called `player or buddy`, then click **OK**.
+
+## Step 3
+
+Go through `buddy_moves`{:class="block3variables"} one at a time and perform each move.
 
 ```blocks3
-when this sprite clicked
-set [move v] to [wave]
-glide (0.1) secs to x: (-166) y: (-126)
-play sound (Pop v) until done
-glide (0.1) secs to x: (-165) y: (-125)
+define perform_moves (player or buddy)
+set [move v] to [1]
+if <(player or buddy :: custom-arg) = [buddy]> then
+repeat (length of [buddy_moves v])
+perform_move (item (move) of [buddy_moves v]) :: custom
+change [move v] by (1)
+end
+else
+end
 ```
 
-The `glide`{:class="block3motion"} block fills in the button's position. Take 1 away from x and y in the first glide.
-
-## Now run your code
-
-Click the **Wave** button. It moves down and pops.
+You'll fill in the `else`{:class="block3control"} part later, for the player's moves.

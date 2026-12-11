@@ -1,29 +1,17 @@
-## Copy the wave
+## Code Buddy's turn
 
-Code Buddy copies the player's move.
+Code Buddy adds a random move to its list, then shows you all its moves.
 
-## Step 1
-
-Click on the **Code Buddy** sprite.
-
-## Step 2
-
-Add a new script. When `move`{:class="block3variables"} is `wave`, Code Buddy waves.
+You're still working on the **Code Buddy** sprite.
 
 ```blocks3
-when green flag clicked
-set [move v] to []
-switch costume to (normal v)
-forever
-if <(move) = [wave]> then
-switch costume to (wave v)
-wait (0.5) seconds
-switch costume to (normal v)
-set [move v] to []
-end
-end
+when I receive [buddy turn v]
+wait (0.1) seconds
+say [Watch me] for (1) seconds
+add (item (pick random (1) to (length of [all_moves v])) of [all_moves v]) to [buddy_moves v]
+perform_moves [buddy] :: custom
 ```
 
 ## Now run your code
 
-Click the **Wave** button. Code Buddy waves.
+Click the **Green Flag**. Code Buddy says "Watch me" and does a move.

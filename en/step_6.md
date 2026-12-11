@@ -1,25 +1,27 @@
-## More buttons
+## Add a wave button
 
-Make a button for each move.
+Make a button the player can click to wave.
 
 ## Step 1
 
-Right-click on the **Wave** sprite and click **duplicate**. Do this three times.
+Click **Choose a Sprite**.
+
+![Choosing a sprite.](images/sprite-choose.png){:width="250px"}
 
 ## Step 2
 
-Rename the new sprites `Jump`, `Blink` and `Dance`. Change the text on each button to match.
+Choose the **Button3** sprite from the sprite library.
+
+> [!TIP]
+>
+> Type 'button' into the search bar to find it quickly.
 
 ## Step 3
 
-Drag the buttons into a row. In each button's code, change `wave` to the button's move.
+Click the **Costumes** tab. Use the **Text** tool to write `Wave` on the button.
 
-```blocks3
-when this sprite clicked
-set [move v] to [jump]
-glide (0.1) secs to x: (-56) y: (-126)
-play sound (Pop v) until done
-glide (0.1) secs to x: (-55) y: (-125)
-```
+## Step 4
 
-Update the x and y in both `glide`{:class="block3motion"} blocks for each button's new position.
+Rename the sprite `Wave`. Drag it to the bottom left of the Stage.
+
+**Test:** Check that your **Wave** button appears on the Stage.
