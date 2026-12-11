@@ -1,54 +1,53 @@
 ## Watch me
 
-Send messages to start the game and begin Code Buddy's turn.
+Make Code Buddy say 'Watch me' and show a move.
 
 The starter project is open beside these instructions, with the sprite you need.
 
 ## Step 1
 
-Click on the **Code Buddy sprite**.
+Click on the **code buddy sprite**.
 
-![Code Buddy sprite](images/code-buddy-sprite.png){:width="100px"}
+![code buddy sprite](images/code-buddy-sprite.png){:width="100px"}
 
 ## Step 2
 
-Send a new message called `start`{:class="block3events"} when the **Green Flag** is clicked.
+Show the normal costume and say 'Watch me' when the **Green Flag** is clicked.
 
 ```blocks3
 +when green flag clicked
-+broadcast (start v)
++switch costume to (normal v)
++say [Watch me] for (1) seconds
 ```
-
-> [!TIP]
->
-> Click the drop-down and choose **New message**.
->
-> ![The broadcast drop-down with New message.](images/new-message.png){:width="450px"}
 
 ## Step 3
 
-When the game starts, show the normal costume.
-
-Then send a new message called `buddy turn`{:class="block3events"}.
+Switch to the wave costume, then wait.
 
 ```blocks3
-+when I receive [start v]
-+switch costume to (normal v)
-+broadcast (buddy turn v)
+when green flag clicked
+switch costume to (normal v)
+say [Watch me] for (1) seconds
++switch costume to (wave v)
++wait (0.5) seconds
 ```
 
 ## Step 4
 
-Make Code Buddy say 'Watch me' on its turn.
+Switch back to the normal costume, then wait.
 
 ```blocks3
-+when I receive [buddy turn v]
-+wait (0.1) seconds
-+say [Watch me] for (1) seconds
+when green flag clicked
+switch costume to (normal v)
+say [Watch me] for (1) seconds
+switch costume to (wave v)
+wait (0.5) seconds
++switch costume to (normal v)
++wait (0.5) seconds
 ```
 
 ## Now run your code
 
-Click the **Green Flag** to check that Code Buddy says 'Watch me'.
+Click the **Green Flag** to check that Code Buddy says 'Watch me', then waves.
 
-![Code Buddy says Watch me.](images/step_1.gif){:width="450px"}
+![Code Buddy says Watch me, then waves.](images/step_1.gif){:width="450px"}

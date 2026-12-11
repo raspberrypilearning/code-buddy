@@ -1,28 +1,24 @@
-## Keep score
+## Wait for your turn
 
-Count how many rounds the player gets right.
+Keep track of when the player can click the buttons.
+
+You're still working on the **code buddy sprite**.
+
+![code buddy sprite](images/code-buddy-sprite.png){:width="100px"}
 
 ## Step 1
 
-Click on the **Code Buddy sprite**.
-
-![Code Buddy sprite](images/code-buddy-sprite.png){:width="100px"}
-
-## Step 2
-
-Make a variable called `score`{:class="block3variables"}.
+Make a variable called `accepting moves`{:class="block3variables"}, for all sprites.
 
 ![The Make a Variable button in Scratch.](images/make-a-variable.png){:width="250px"}
 
-Untick its box.
+## Step 2
 
-## Step 3
-
-Set `score`{:class="block3variables"} to `0` when the game starts.
+Set `accepting moves`{:class="block3variables"} to `0` when the **Green Flag** is clicked.
 
 ```blocks3
-when I receive [start v]
-set [accepting moves v] to [0]
+when green flag clicked
++set [accepting moves v] to [0]
 switch costume to (normal v)
 delete all of [player_moves v]
 delete all of [buddy_moves v]
@@ -31,47 +27,52 @@ add [wave] to [all_moves v]
 add [jump] to [all_moves v]
 add [blink] to [all_moves v]
 add [dance] to [all_moves v]
-+set [score v] to [0]
-broadcast (buddy turn v)
+```
+
+## Step 3
+
+Set it to `1` when it is the player's turn.
+
+```blocks3
+if <(item (1) of [buddy_moves v]) = [dance]> then
+switch costume to (dance v)
+wait (0.5) seconds
+switch costume to (normal v)
+wait (0.5) seconds
+end
++set [accepting moves v] to [1]
+start sound (you try v)
+say [You try] for (1) seconds
+wait until <(length of [buddy_moves v]) = (length of [player_moves v])>
 ```
 
 ## Step 4
 
-Add `1` to `score`{:class="block3variables"} when the moves match.
+Set it back to `0` when the player has copied the moves.
 
 ```blocks3
-if <(buddy_moves :: list) = (player_moves :: list)> then
-+change [score v] by (1)
-start sound (well done v)
-say [Well done] for (1) seconds
-broadcast (buddy turn v)
-else
-start sound (uh oh v)
-say [You went wrong. Try again] for (2) seconds
-broadcast (start v)
+if <(item (1) of [buddy_moves v]) = [dance]> then
+switch costume to (dance v)
+wait (0.5) seconds
+switch costume to (normal v)
+wait (0.5) seconds
 end
-```
-
-## Step 5
-
-Say the score when the player goes wrong.
-
-```blocks3
+set [accepting moves v] to [1]
+start sound (you try v)
+say [You try] for (1) seconds
+wait until <(length of [buddy_moves v]) = (length of [player_moves v])>
++set [accepting moves v] to [0]
 if <(buddy_moves :: list) = (player_moves :: list)> then
-change [score v] by (1)
 start sound (well done v)
 say [Well done] for (1) seconds
-broadcast (buddy turn v)
 else
 start sound (uh oh v)
 say [You went wrong. Try again] for (2) seconds
-+say (join [Your score was ] (score)) for (2) seconds
-broadcast (start v)
 end
 ```
 
 ## Now run your code
 
-Click the **Green Flag** and play until you go wrong to check that Code Buddy says your score.
+Click the **Green Flag** and copy the move to check that `accepting moves`{:class="block3variables"} is `1` only on your turn.
 
-![Code Buddy says the score.](images/step_15.gif){:width="450px"}
+![accepting moves changes to 1 on the player's turn.](images/step_15.gif){:width="450px"}

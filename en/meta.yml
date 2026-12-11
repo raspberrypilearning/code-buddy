@@ -8,19 +8,26 @@ steps:
   - title: Watch me
     completion:
       - engaged
-  - title: Record a sound
+  - title: Record a robot voice
   - title: Play your sound
-  - title: Make a wave move
-  - title: Add more moves
+  - title: List the moves
   - title: Pick a random move
+  - title: Do the move
+  - title: More moves
   - title: Your turn
   - title: Add a you try sound
   - title: Add a wave button
   - title: Send your move
-  - title: Add well done and uh oh sounds
-  - title: Show every move
-  - title: Click on your turn
+  - title: Check the moves
+  - title: Record well done and uh oh
+  - title: Play the sounds
+  - title: Wait for your turn
+  - title: Only click on your turn
   - title: More buttons
+  - title: Take turns
+  - title: Make a move block
+  - title: Show every move
+  - title: Start again
   - title: Keep score
     completion:
       - internal

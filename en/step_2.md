@@ -1,10 +1,10 @@
-## Record a sound
+## Record a robot voice
 
 Record your own voice for Code Buddy.
 
-You're still working on the **Code Buddy sprite**.
+You're still working on the **code buddy sprite**.
 
-![Code Buddy sprite](images/code-buddy-sprite.png){:width="100px"}
+![code buddy sprite](images/code-buddy-sprite.png){:width="100px"}
 
 ## Step 1
 
@@ -42,8 +42,14 @@ Click **Save** to keep your recording.
 
 ## Step 6
 
+Click **Robot** to make your voice sound like a robot.
+
+![Clicking the Robot button in the sound editor.](images/robot-sound.gif){:width="450px"}
+
+## Step 7
+
 Give your sound a name, for example 'watch me'.
 
 **Test:** Click **Play**.
 
-Check that you can hear your sound.
+Check that you can hear your robot voice.

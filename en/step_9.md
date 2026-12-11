@@ -1,59 +1,64 @@
-## Add a wave button
+## Add a you try sound
 
-Make a button the player clicks to copy a wave.
+Record a robot voice for the player's turn.
+
+You're still working on the **code buddy sprite**.
+
+![code buddy sprite](images/code-buddy-sprite.png){:width="100px"}
 
 ## Step 1
 
-Click **Choose a Sprite**.
+Open the **Sounds** tab.
 
-![Choosing a sprite.](images/sprite-choose.png){:width="250px"}
+![The Sounds tab.](images/sounds-tab.png){:width="450px"}
 
 ## Step 2
 
-Type 'button' into the search bar and choose **Button3**.
+Record a new sound and say 'You try'.
 
-![The search bar.](images/searchbox.png){:width="300px"}
+![The Record option in the Choose a Sound menu.](images/record.png){:width="250px"}
 
 ## Step 3
 
-Click the **Costumes** tab.
-
-Use the **Text** tool to write 'Wave' on the button.
+Click **Robot**, then give your sound a name, for example 'you try'.
 
 ## Step 4
 
-Name the sprite **Wave**.
-
-![The sprite name box.](images/rename.png){:width="300px"}
-
-Drag it to the bottom left of the **Stage**.
-
-## Step 5
-
 Click on the **Code** tab.
 
-Set the size to `100` and make it 'not draggable' when the **Green Flag** is clicked.
+Add a `start sound`{:class="block3sound"} block and choose your sound.
 
 ```blocks3
-+when green flag clicked
-+set size to (100) %
-+set drag mode [not draggable v]
-```
-
-## Step 6
-
-When the button is clicked, make it bigger, play the 'Pop' sound, then make it smaller again.
-
-```blocks3
-+when this sprite clicked
-+set size to (100) %
-+change size by (10)
-+play sound (Pop v) until done
-+change size by (-10)
+add (item (pick random (1) to (length of [all_moves v])) of [all_moves v]) to [buddy_moves v]
+if <(item (1) of [buddy_moves v]) = [wave]> then
+switch costume to (wave v)
+wait (0.5) seconds
+switch costume to (normal v)
+wait (0.5) seconds
+end
+if <(item (1) of [buddy_moves v]) = [jump]> then
+switch costume to (jump v)
+wait (0.5) seconds
+switch costume to (normal v)
+wait (0.5) seconds
+end
+if <(item (1) of [buddy_moves v]) = [blink]> then
+switch costume to (blink v)
+wait (0.5) seconds
+switch costume to (normal v)
+wait (0.5) seconds
+end
+if <(item (1) of [buddy_moves v]) = [dance]> then
+switch costume to (dance v)
+wait (0.5) seconds
+switch costume to (normal v)
+wait (0.5) seconds
+end
++start sound (you try v)
+say [You try] for (1) seconds
+wait until <(length of [buddy_moves v]) = (length of [player_moves v])>
 ```
 
 ## Now run your code
 
-Click on the **Wave** button to check that it gets bigger and pops.
-
-![The Wave button gets bigger when it is clicked.](images/step_9.gif){:width="450px"}
+Click the **Green Flag** to check that your sound plays when Code Buddy says 'You try'.

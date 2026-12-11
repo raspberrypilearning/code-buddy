@@ -1,26 +1,71 @@
-## Send your move
+## Add a wave button
 
-Add the player's move to the `player_moves`{:class="block3variables"} list.
+Make a button to click when the player copies a wave.
 
-You're still working on the **Wave sprite**.
+## Step 1
 
-![Wave sprite](images/wave-sprite.png){:width="100px"}
+Click **Choose a Sprite**.
 
-Add 'wave' to `player_moves`{:class="block3variables"} when the button is clicked.
+![Choosing a sprite.](images/sprite-choose.png){:width="250px"}
+
+## Step 2
+
+Type 'button' into the search bar and choose **Button3**.
+
+![The search bar.](images/searchbox.png){:width="250px"}
+
+## Step 3
+
+Click the **Costumes** tab.
+
+Use the **Text** tool to write 'Wave' on the button.
+
+## Step 4
+
+Name the sprite **wave**.
+
+![The sprite name box.](images/rename.png){:width="250px"}
+
+## Step 5
+
+Drag the button to the bottom left of the **Stage**.
+
+## Step 6
+
+Click on the **Code** tab.
+
+Set the size to `100` and make it 'not draggable' when the **Green Flag** is clicked.
+
+```blocks3
++when green flag clicked
++set size to (100) %
++set drag mode [not draggable v]
+```
+
+## Step 7
+
+Make the button bigger when it is clicked.
+
+```blocks3
++when this sprite clicked
++set size to (100) %
++change size by (10)
+```
+
+## Step 8
+
+Play its sound, then make it smaller again.
 
 ```blocks3
 when this sprite clicked
 set size to (100) %
-+add [wave] to [player_moves v]
 change size by (10)
-play sound (Pop v) until done
-change size by (-10)
++play sound (Pop v) until done
++change size by (-10)
 ```
 
 ## Now run your code
 
-Click the **Green Flag**, then click **Wave** when Code Buddy says 'You try' to check that Code Buddy says 'Well done' or 'You went wrong.
+Click on the **wave** button to check that it gets bigger and plays a sound.
 
-Try again'.
-
-![Code Buddy says Well done after the Wave button is clicked.](images/step_10.gif){:width="450px"}
+![The wave button gets bigger when it is clicked.](images/step_10.gif){:width="450px"}

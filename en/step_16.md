@@ -1,15 +1,74 @@
-## Challenges
+## Only click on your turn
 
-Make the game your own.
+Only add the player's move on their turn.
 
-## Add a new move
+## Step 1
 
-Draw a new costume for Code Buddy and add a button for it.
+Click on the **wave sprite**.
 
-## Change the scene
+![wave sprite](images/wave-sprite.png){:width="100px"}
 
-Choose a new backdrop, or draw your own.
+## Step 2
 
-## Make it faster
+Add an `if then`{:class="block3control"} block around the blocks under `set size to`{:class="block3looks"}.
 
-Make the moves faster each time the score goes up.
+```blocks3
+when this sprite clicked
+set size to (100) %
++if <> then
+add [wave] to [player_moves v]
+change size by (10)
+play sound (Pop v) until done
+change size by (-10)
++end
+```
+
+## Step 3
+
+Check that `accepting moves`{:class="block3variables"} is `1`.
+
+```blocks3
+when this sprite clicked
+set size to (100) %
+if <(accepting moves) = [1]> then
+add [wave] to [player_moves v]
+change size by (10)
+play sound (Pop v) until done
+change size by (-10)
+end
+```
+
+## Step 4
+
+Drag an `and`{:class="block3operators"} block into the `if then`{:class="block3control"} block.
+
+Move the `equals`{:class="block3operators"} block into its left side.
+
+## Step 5
+
+Check that `player_moves`{:class="block3variables"} is shorter than `buddy_moves`{:class="block3variables"} on the right.
+
+```blocks3
+when this sprite clicked
+set size to (100) %
+if <<<(accepting moves) = [1]> and <(length of [player_moves v]) < (length of [buddy_moves v])>>> then
+add [wave] to [player_moves v]
+change size by (10)
+play sound (Pop v) until done
+change size by (-10)
+end
+```
+
+> [!TIP]
+>
+> This check stops extra clicks after the player has copied every move.
+
+## Step 6
+
+Open **Variables** and untick `accepting moves`{:class="block3variables"}.
+
+## Now run your code
+
+Click the **Green Flag**, then click the **wave** button while Code Buddy shows a move to check that the button does not change size.
+
+![The wave button does not change size during Code Buddy's turn.](images/step_16.gif){:width="450px"}

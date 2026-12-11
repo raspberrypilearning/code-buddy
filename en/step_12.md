@@ -1,67 +1,96 @@
-## Show every move
+## Check the moves
 
-Code Buddy adds a move each turn.
-
-Show all of the moves, in order.
-
-You're still working on the **Code Buddy sprite**.
-
-![Code Buddy sprite](images/code-buddy-sprite.png){:width="100px"}
+Code Buddy checks if the player copied the moves.
 
 ## Step 1
 
-Make a variable called `move`{:class="block3variables"}.
+Click on the **code buddy sprite**.
 
-![The Make a Variable button in Scratch.](images/make-a-variable.png){:width="250px"}
-
-Untick its box.
+![code buddy sprite](images/code-buddy-sprite.png){:width="100px"}
 
 ## Step 2
 
-Set `move`{:class="block3variables"} to `1` before `perform_move`{:class="block3myblocks"}.
+Add an `if else`{:class="block3control"} block at the end of the script.
 
 ```blocks3
-when I receive [buddy turn v]
-wait (0.1) seconds
-start sound (watch me v)
-say [Watch me] for (1) seconds
-add (item (pick random (1) to (length of [all_moves v])) of [all_moves v]) to [buddy_moves v]
-+set [move v] to [1]
-perform_move (item (1) of [buddy_moves v])
-broadcast (player turn v)
+if <(item (1) of [buddy_moves v]) = [dance]> then
+switch costume to (dance v)
+wait (0.5) seconds
+switch costume to (normal v)
+wait (0.5) seconds
+end
+start sound (you try v)
+say [You try] for (1) seconds
+wait until <(length of [buddy_moves v]) = (length of [player_moves v])>
++if <> then
+else
++end
 ```
 
 ## Step 3
 
-Put a `repeat`{:class="block3control"} block around `perform_move`{:class="block3myblocks"}.
+Drag an `equals`{:class="block3operators"} block into the `if else`{:class="block3control"} block.
 
-Repeat it once for each move in `buddy_moves`{:class="block3variables"}.
+Put `buddy_moves`{:class="block3variables"} on the left and `player_moves`{:class="block3variables"} on the right.
 
 ```blocks3
-set [move v] to [1]
-+repeat (length of [buddy_moves v])
-perform_move (item (1) of [buddy_moves v])
-+end
-broadcast (player turn v)
+if <(item (1) of [buddy_moves v]) = [dance]> then
+switch costume to (dance v)
+wait (0.5) seconds
+switch costume to (normal v)
+wait (0.5) seconds
+end
+start sound (you try v)
+say [You try] for (1) seconds
+wait until <(length of [buddy_moves v]) = (length of [player_moves v])>
+if <(buddy_moves :: list) = (player_moves :: list)> then
+else
+end
 ```
 
 ## Step 4
 
-Drag `move`{:class="block3variables"} into the `item of`{:class="block3variables"} block in place of `1`.
-
-Then add `1` to `move`{:class="block3variables"} each time.
+Say 'Well done' if the moves match.
 
 ```blocks3
-set [move v] to [1]
-repeat (length of [buddy_moves v])
-perform_move (item (move) of [buddy_moves v])
-+change [move v] by (1)
+if <(item (1) of [buddy_moves v]) = [dance]> then
+switch costume to (dance v)
+wait (0.5) seconds
+switch costume to (normal v)
+wait (0.5) seconds
 end
-broadcast (player turn v)
+start sound (you try v)
+say [You try] for (1) seconds
+wait until <(length of [buddy_moves v]) = (length of [player_moves v])>
+if <(buddy_moves :: list) = (player_moves :: list)> then
++say [Well done] for (1) seconds
+else
+end
+```
+
+## Step 5
+
+Say that the player went wrong if they do not match.
+
+```blocks3
+if <(item (1) of [buddy_moves v]) = [dance]> then
+switch costume to (dance v)
+wait (0.5) seconds
+switch costume to (normal v)
+wait (0.5) seconds
+end
+start sound (you try v)
+say [You try] for (1) seconds
+wait until <(length of [buddy_moves v]) = (length of [player_moves v])>
+if <(buddy_moves :: list) = (player_moves :: list)> then
+say [Well done] for (1) seconds
+else
++say [You went wrong. Try again] for (2) seconds
+end
 ```
 
 ## Now run your code
 
-Click the **Green Flag** and copy the first move to check that Code Buddy shows two moves next.
+Click the **Green Flag** until Code Buddy waves, then click the **wave** button to check that Code Buddy says 'Well done'.
 
-![Code Buddy shows two moves.](images/step_12.gif){:width="450px"}
+![Code Buddy says Well done.](images/step_12.gif){:width="450px"}

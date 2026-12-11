@@ -1,55 +1,22 @@
-## Add well done and uh oh sounds
+## Send your move
 
-Record a sound for a right answer and a sound for a wrong one.
+Add 'wave' to `player_moves`{:class="block3variables"} when the player clicks the button.
 
-## Step 1
+You're still working on the **wave sprite**.
 
-Click on the **Code Buddy sprite**.
-
-![Code Buddy sprite](images/code-buddy-sprite.png){:width="100px"}
-
-## Step 2
-
-Open the **Sounds** tab.
-
-![The Sounds tab.](images/sounds-tab.png){:width="450px"}
-
-## Step 3
-
-Record a sound for a right answer.
-
-Give it a name, for example 'well done'.
-
-## Step 4
-
-Record a sound for a wrong answer.
-
-Give it a name, for example 'uh oh'.
-
-> [!TIP]
->
-> Change your sounds with the buttons under them.
->
-> ![The sound editor buttons.](images/edit-sound.png){:width="450px"}
-
-## Step 5
-
-Click on the **Code** tab.
-
-Add a `start sound`{:class="block3sound"} block to each part of the `if else`{:class="block3control"} block and choose your sounds.
+![wave sprite](images/wave-sprite.png){:width="100px"}
 
 ```blocks3
-if <(buddy_moves :: list) = (player_moves :: list)> then
-+start sound (well done v)
-say [Well done] for (1) seconds
-broadcast (buddy turn v)
-else
-+start sound (uh oh v)
-say [You went wrong. Try again] for (2) seconds
-broadcast (start v)
-end
+when this sprite clicked
+set size to (100) %
++add [wave] to [player_moves v]
+change size by (10)
+play sound (Pop v) until done
+change size by (-10)
 ```
 
 ## Now run your code
 
-Click the **Green Flag** and copy the move to check that your 'well done' sound plays.
+Click the **Green Flag**, then click the **wave** button after Code Buddy says 'You try' to check that wave shows in `player_moves`{:class="block3variables"}.
+
+![wave shows in the player_moves list.](images/step_11.gif){:width="450px"}

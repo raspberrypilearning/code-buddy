@@ -1,85 +1,110 @@
-## Add more moves
+## Pick a random move
 
-Give Code Buddy a move for each costume.
+Code Buddy picks one move from the list.
 
-You're still working on the **Code Buddy sprite**.
+You're still working on the **code buddy sprite**.
 
-![Code Buddy sprite](images/code-buddy-sprite.png){:width="100px"}
+![code buddy sprite](images/code-buddy-sprite.png){:width="100px"}
 
 ## Step 1
 
-Click the **Costumes** tab to see the moves.
-
-![The Costumes tab.](images/tab_costumes.png){:width="250px"}
-
-> [!TIP]
->
-> You can draw your own moves.
-
-Add a costume for each one.
+Make another list called `buddy_moves`{:class="block3variables"}, for all sprites.
 
 ## Step 2
 
-Click the **Code** tab.
-
-Right-click on the `if then`{:class="block3control"} block and click **duplicate**.
-
-Add the copy under the first `if then`{:class="block3control"} block.
-
-## Step 3
-
-Change 'wave' to 'dance' in both places.
+Empty `buddy_moves`{:class="block3variables"} when the **Green Flag** is clicked.
 
 ```blocks3
-define perform_move (move)
-if <(move :: custom-arg) = [wave]> then
+when green flag clicked
+switch costume to (normal v)
++delete all of [buddy_moves v]
+delete all of [all_moves v]
+add [wave] to [all_moves v]
+add [jump] to [all_moves v]
+add [blink] to [all_moves v]
+add [dance] to [all_moves v]
+start sound (watch me v)
+say [Watch me] for (1) seconds
 switch costume to (wave v)
 wait (0.5) seconds
 switch costume to (normal v)
 wait (0.5) seconds
-end
-+if <(move :: custom-arg) = [dance]> then
-switch costume to (dance v)
+```
+
+## Step 3
+
+Add the first move from `all_moves`{:class="block3variables"} to `buddy_moves`{:class="block3variables"}, after Code Buddy says 'Watch me'.
+
+```blocks3
+when green flag clicked
+switch costume to (normal v)
+delete all of [buddy_moves v]
+delete all of [all_moves v]
+add [wave] to [all_moves v]
+add [jump] to [all_moves v]
+add [blink] to [all_moves v]
+add [dance] to [all_moves v]
+start sound (watch me v)
+say [Watch me] for (1) seconds
++add (item (1) of [all_moves v]) to [buddy_moves v]
+switch costume to (wave v)
 wait (0.5) seconds
 switch costume to (normal v)
 wait (0.5) seconds
-+end
 ```
 
 ## Step 4
 
-Duplicate the `if then`{:class="block3control"} block again for 'jump' and 'blink'.
+Change the `1` to a random number from `1` to `4`.
 
 ```blocks3
-define perform_move (move)
-if <(move :: custom-arg) = [wave]> then
+when green flag clicked
+switch costume to (normal v)
+delete all of [buddy_moves v]
+delete all of [all_moves v]
+add [wave] to [all_moves v]
+add [jump] to [all_moves v]
+add [blink] to [all_moves v]
+add [dance] to [all_moves v]
+start sound (watch me v)
+say [Watch me] for (1) seconds
+add (item (pick random (1) to (4)) of [all_moves v]) to [buddy_moves v]
 switch costume to (wave v)
 wait (0.5) seconds
 switch costume to (normal v)
 wait (0.5) seconds
-end
-if <(move :: custom-arg) = [dance]> then
-switch costume to (dance v)
+```
+
+## Step 5
+
+Replace the `4` with a `length of`{:class="block3variables"} block set to `all_moves`{:class="block3variables"}.
+
+```blocks3
+when green flag clicked
+switch costume to (normal v)
+delete all of [buddy_moves v]
+delete all of [all_moves v]
+add [wave] to [all_moves v]
+add [jump] to [all_moves v]
+add [blink] to [all_moves v]
+add [dance] to [all_moves v]
+start sound (watch me v)
+say [Watch me] for (1) seconds
+add (item (pick random (1) to (length of [all_moves v])) of [all_moves v]) to [buddy_moves v]
+switch costume to (wave v)
 wait (0.5) seconds
 switch costume to (normal v)
 wait (0.5) seconds
-end
-+if <(move :: custom-arg) = [jump]> then
-switch costume to (jump v)
-wait (0.5) seconds
-switch costume to (normal v)
-wait (0.5) seconds
-+end
-+if <(move :: custom-arg) = [blink]> then
-switch costume to (blink v)
-wait (0.5) seconds
-switch costume to (normal v)
-wait (0.5) seconds
-+end
 ```
 
 ## Now run your code
 
-Type 'dance' into `perform_move`{:class="block3myblocks"} and click the **Green Flag** to check that Code Buddy dances.
+Click the **Green Flag** a few times to check that a different move shows in `buddy_moves`{:class="block3variables"}.
 
-![Code Buddy dances.](images/step_5.gif){:width="450px"}
+![A random move shows in the buddy_moves list.](images/step_5.gif){:width="450px"}
+
+> [!TIP]
+>
+> The length of the list is the number of moves in it.
+>
+> Using it here means you can add more moves without changing this block.
