@@ -1,8 +1,10 @@
 ## What you will make
 
-Code Buddy does some moves. Can you copy them in the right order?
+Watch Code Buddy's moves, then copy them in the right order.
 
-Click the **Green Flag** and watch Code Buddy. Then click the buttons to copy the moves. Each time you get it right, Code Buddy adds one more move.
+Each right answer adds one more move.
+
+Click the **Green Flag** to play, then click the buttons to copy the moves:
 
 --- no-print ---
 

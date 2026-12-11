@@ -1,55 +1,60 @@
-## Record your sounds
+## Click on your turn
 
-Record your own voice for Code Buddy.
-
-You're still working on the **Code Buddy** sprite.
+Only add the player's move on their turn.
 
 ## Step 1
 
-Open the **Sounds** tab.
+Click on the **Wave sprite**.
 
-![The Sounds tab.](images/sounds-tab.png){:width="450px"}
+![Wave sprite](images/wave-sprite.png){:width="100px"}
 
 ## Step 2
 
-Hover over **Add a Sound** and click **Record**.
+Add an `if then`{:class="block3control"} block around the blocks under `set size to`{:class="block3looks"}.
 
-![The Record option in the Add a Sound menu.](images/record.png){:width="250px"}
-
-> [!TIP]
->
-> If you don't have a microphone, click **Choose a Sound** and pick a sound from the library.
+```blocks3
+when this sprite clicked
+set size to (100) %
++if <> then
+add [wave] to [player_moves v]
+change size by (10)
+play sound (Pop v) until done
+change size by (-10)
++end
+```
 
 ## Step 3
 
-Click the **Record** button and say "Watch me!".
+Check if `accepting moves`{:class="block3variables"} is `1`.
 
-![The Record Sound window with the Record button.](images/begin-recording.png){:width="450px"}
+```blocks3
+when this sprite clicked
+set size to (100) %
+if <(accepting moves) = [1]> then
+add [wave] to [player_moves v]
+change size by (10)
+play sound (Pop v) until done
+change size by (-10)
+end
+```
 
 ## Step 4
 
-Click **Stop recording** when you are done.
+Use an `and`{:class="block3operators"} block to also check that the player has moves left to copy.
 
-![The Stop recording button.](images/stop-sound.png){:width="250px"}
+```blocks3
+when this sprite clicked
+set size to (100) %
+if <<(accepting moves) = [1]> and <(length of [player_moves v]) < (length of [buddy_moves v])>> then
+add [wave] to [player_moves v]
+change size by (10)
+play sound (Pop v) until done
+change size by (-10)
+end
+```
 
-## Step 5
+## Now run your code
 
-Click **Save** to keep your recording.
+Click the **Green Flag**, then click **Wave** while Code Buddy shows its moves to check that the button does not change size.
 
-![The recorded sound with the Re-record and Save buttons.](images/save-rerecord.png){:width="450px"}
-
-## Step 6
-
-Rename your sound `watch me`.
-
-## Step 7
-
-Record three more sounds: `you try`, `well done` and `uh oh`.
-
-> [!TIP]
->
-> Edit your sounds with the buttons underneath them.
->
-> ![The sound editor buttons.](images/edit-sound.png){:width="450px"}
-
-**Test:** Click **Play** on each sound. Check that you can hear it.
+![The Wave button does not change size during Code Buddy's turn.](images/step_13.gif){:width="450px"}

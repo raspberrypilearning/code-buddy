@@ -1,45 +1,49 @@
-## Add more moves
+## Record a sound
 
-Give Code Buddy a move for each costume.
+Record your own voice for Code Buddy.
 
-You're still working on the **Code Buddy** sprite.
+You're still working on the **Code Buddy sprite**.
+
+![Code Buddy sprite](images/code-buddy-sprite.png){:width="100px"}
 
 ## Step 1
 
-Right-click on the `if`{:class="block3control"} block and click **Duplicate**. Do this three times.
+Open the **Sounds** tab.
+
+![The Sounds tab.](images/sounds-tab.png){:width="450px"}
 
 ## Step 2
 
-Change each new `if`{:class="block3control"} block to `dance`, `jump` and `blink`.
+Hover over **Choose a Sound** and click **Record**.
 
-```blocks3
-define perform_move (move)
-if <(move :: custom-arg) = [wave]> then
-switch costume to (wave v)
-wait (0.5) seconds
-switch costume to (normal v)
-wait (0.5) seconds
-end
-+if <(move :: custom-arg) = [dance]> then
-switch costume to (dance v)
-wait (0.5) seconds
-switch costume to (normal v)
-wait (0.5) seconds
-end
-+if <(move :: custom-arg) = [jump]> then
-switch costume to (jump v)
-wait (0.5) seconds
-switch costume to (normal v)
-wait (0.5) seconds
-end
-+if <(move :: custom-arg) = [blink]> then
-switch costume to (blink v)
-wait (0.5) seconds
-switch costume to (normal v)
-wait (0.5) seconds
-end
-```
+![The Record option in the Choose a Sound menu.](images/record.png){:width="250px"}
 
 > [!TIP]
 >
-> You can make a move with more than one costume. Draw new costumes, then switch between them in the `if`{:class="block3control"} block.
+> If you don't have a microphone, click **Choose a Sound** and pick a sound from the library.
+
+## Step 3
+
+Click the **Record** button and say 'Watch me'.
+
+![The Record Sound window with the Record button.](images/begin-recording.png){:width="450px"}
+
+## Step 4
+
+Click **Stop recording** when you are done.
+
+![The Stop recording button.](images/stop-sound.png){:width="250px"}
+
+## Step 5
+
+Click **Save** to keep your recording.
+
+![The recorded sound with the Re-record and Save buttons.](images/save-rerecord.png){:width="450px"}
+
+## Step 6
+
+Give your sound a name, for example 'watch me'.
+
+**Test:** Click **Play**.
+
+Check that you can hear your sound.

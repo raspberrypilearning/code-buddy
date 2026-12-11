@@ -1,33 +1,87 @@
-## Perform the moves
+## Make a wave move
 
-Make a block that does every move in Code Buddy's list.
+Make a block that shows a move.
 
-You're still working on the **Code Buddy** sprite.
+You're still working on the **Code Buddy sprite**.
+
+![Code Buddy sprite](images/code-buddy-sprite.png){:width="100px"}
 
 ## Step 1
 
-Make a variable called `move`{:class="block3variables"} for all sprites. Untick it.
+Click on **My Blocks**, then click **Make a Block**.
 
-![The Make a Variable button in Scratch.](images/make-a-variable.png){:width="250px"}
+![The Make a Block button.](images/make-block.png){:width="250px"}
 
 ## Step 2
 
-Click **Make a Block**. Name the block `perform_moves`, add an input called `player or buddy`, then click **OK**.
+Name the block `perform_move`.
+
+Click **Add an input**, name it `move`, then click **OK**.
 
 ## Step 3
 
-Go through `buddy_moves`{:class="block3variables"} one at a time and perform each move.
+Add an `if then`{:class="block3control"} block under `define perform_move`{:class="block3myblocks"}.
 
 ```blocks3
-define perform_moves (player or buddy)
-set [move v] to [1]
-if <(player or buddy :: custom-arg) = [buddy]> then
-repeat (length of [buddy_moves v])
-perform_move (item (move) of [buddy_moves v]) :: custom
-change [move v] by (1)
-end
-else
+define perform_move (move)
++if <> then
++end
+```
+
+## Step 4
+
+Check if `move`{:class="block3myblocks"} is 'wave'.
+
+Drag the `move`{:class="block3myblocks"} input from the `define`{:class="block3myblocks"} block into the `equals`{:class="block3operators"} block.
+
+```blocks3
+define perform_move (move)
+if <(move :: custom-arg) = [wave]> then
 end
 ```
 
-You'll fill in the `else`{:class="block3control"} part later, for the player's moves.
+## Step 5
+
+Switch to the wave costume, then wait.
+
+```blocks3
+define perform_move (move)
+if <(move :: custom-arg) = [wave]> then
++switch costume to (wave v)
++wait (0.5) seconds
+end
+```
+
+## Step 6
+
+Switch back to the normal costume, then wait.
+
+```blocks3
+define perform_move (move)
+if <(move :: custom-arg) = [wave]> then
+switch costume to (wave v)
+wait (0.5) seconds
++switch costume to (normal v)
++wait (0.5) seconds
+end
+```
+
+## Step 7
+
+Use your new block after Code Buddy says 'Watch me'.
+
+Type 'wave' into it.
+
+```blocks3
+when I receive [buddy turn v]
+wait (0.1) seconds
+start sound (watch me v)
+say [Watch me] for (1) seconds
++perform_move [wave]
+```
+
+## Now run your code
+
+Click the **Green Flag** to check that Code Buddy says 'Watch me', then waves.
+
+![Code Buddy waves.](images/step_4.gif){:width="450px"}

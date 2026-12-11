@@ -1,46 +1,67 @@
-## Keep score
+## Show every move
 
-Count how many rounds the player gets right.
+Code Buddy adds a move each turn.
+
+Show all of the moves, in order.
+
+You're still working on the **Code Buddy sprite**.
+
+![Code Buddy sprite](images/code-buddy-sprite.png){:width="100px"}
 
 ## Step 1
 
-Click on the **Code Buddy** sprite. Make a variable called `score`{:class="block3variables"} for all sprites. Untick it.
+Make a variable called `move`{:class="block3variables"}.
+
+![The Make a Variable button in Scratch.](images/make-a-variable.png){:width="250px"}
+
+Untick its box.
 
 ## Step 2
 
-Set `score`{:class="block3variables"} to `0` when the game starts.
+Set `move`{:class="block3variables"} to `1` before `perform_move`{:class="block3myblocks"}.
 
 ```blocks3
-when I receive [start v]
-set [accepting moves v] to [0]
-switch costume to (normal v)
-delete all of [player_moves v]
-delete all of [buddy_moves v]
-delete all of [all_moves v]
-add [wave] to [all_moves v]
-add [jump] to [all_moves v]
-add [blink] to [all_moves v]
-add [dance] to [all_moves v]
-+set [score v] to [0]
-broadcast (buddy turn v)
+when I receive [buddy turn v]
+wait (0.1) seconds
+start sound (watch me v)
+say [Watch me] for (1) seconds
+add (item (pick random (1) to (length of [all_moves v])) of [all_moves v]) to [buddy_moves v]
++set [move v] to [1]
+perform_move (item (1) of [buddy_moves v])
+broadcast (player turn v)
 ```
 
 ## Step 3
 
-Add 1 to `score`{:class="block3variables"} for each right round. Tell the player their score when they go wrong.
+Put a `repeat`{:class="block3control"} block around `perform_move`{:class="block3myblocks"}.
+
+Repeat it once for each move in `buddy_moves`{:class="block3variables"}.
 
 ```blocks3
-if <(buddy_moves :: list) = (player_moves :: list)> then
-+change [score v] by (1)
-say [Well done] for (1) seconds
-broadcast (buddy turn v)
-else
-say [You went wrong. Try again] for (2) seconds
-+say (join [Your score was ] (score)) for (2) seconds
-broadcast (start v)
+set [move v] to [1]
++repeat (length of [buddy_moves v])
+perform_move (item (1) of [buddy_moves v])
++end
+broadcast (player turn v)
+```
+
+## Step 4
+
+Drag `move`{:class="block3variables"} into the `item of`{:class="block3variables"} block in place of `1`.
+
+Then add `1` to `move`{:class="block3variables"} each time.
+
+```blocks3
+set [move v] to [1]
+repeat (length of [buddy_moves v])
+perform_move (item (move) of [buddy_moves v])
++change [move v] by (1)
 end
+broadcast (player turn v)
 ```
 
 ## Now run your code
 
-Play the game until you go wrong. Code Buddy tells you your score.
+Click the **Green Flag** and copy the first move to check that Code Buddy shows two moves next.
+
+![Code Buddy shows two moves.](images/step_12.gif){:width="450px"}

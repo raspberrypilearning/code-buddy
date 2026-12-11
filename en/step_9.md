@@ -1,43 +1,59 @@
-## Show your moves
+## Add a wave button
 
-Code Buddy copies the player's moves, so they can see what they did.
-
-You're still working on the **Code Buddy** sprite.
+Make a button the player clicks to copy a wave.
 
 ## Step 1
 
-Fill in the `else`{:class="block3control"} part of `perform_moves`{:class="block3custom"} to go through `player_moves`{:class="block3variables"}.
+Click **Choose a Sprite**.
 
-```blocks3
-define perform_moves (player or buddy)
-set [move v] to [1]
-if <(player or buddy :: custom-arg) = [buddy]> then
-repeat (length of [buddy_moves v])
-perform_move (item (move) of [buddy_moves v]) :: custom
-change [move v] by (1)
-end
-else
-+repeat (length of [player_moves v])
-perform_move (item (move) of [player_moves v]) :: custom
-change [move v] by (1)
-end
-end
-```
+![Choosing a sprite.](images/sprite-choose.png){:width="250px"}
 
 ## Step 2
 
-Perform the player's moves at the end of their turn.
+Type 'button' into the search bar and choose **Button3**.
+
+![The search bar.](images/searchbox.png){:width="300px"}
+
+## Step 3
+
+Click the **Costumes** tab.
+
+Use the **Text** tool to write 'Wave' on the button.
+
+## Step 4
+
+Name the sprite **Wave**.
+
+![The sprite name box.](images/rename.png){:width="300px"}
+
+Drag it to the bottom left of the **Stage**.
+
+## Step 5
+
+Click on the **Code** tab.
+
+Set the size to `100` and make it 'not draggable' when the **Green Flag** is clicked.
 
 ```blocks3
-when I receive [player turn v]
-delete all of [player_moves v]
-set [accepting moves v] to [1]
-say [You try] for (1) seconds
-wait until <(length of [buddy_moves v]) = (length of [player_moves v])>
-set [accepting moves v] to [0]
-+perform_moves [player] :: custom
++when green flag clicked
++set size to (100) %
++set drag mode [not draggable v]
+```
+
+## Step 6
+
+When the button is clicked, make it bigger, play the 'Pop' sound, then make it smaller again.
+
+```blocks3
++when this sprite clicked
++set size to (100) %
++change size by (10)
++play sound (Pop v) until done
++change size by (-10)
 ```
 
 ## Now run your code
 
-Click the **Green Flag**, then click **Wave** on your turn. Code Buddy waves.
+Click on the **Wave** button to check that it gets bigger and pops.
+
+![The Wave button gets bigger when it is clicked.](images/step_9.gif){:width="450px"}

@@ -5,22 +5,23 @@ listed: false
 landing: true
 pdf: false
 steps:
-  - title: Make a move block
+  - title: Watch me
     completion:
       - engaged
+  - title: Record a sound
+  - title: Play your sound
+  - title: Make a wave move
   - title: Add more moves
-  - title: Set up the moves
-  - title: Perform the moves
-  - title: Code Buddy's turn
-  - title: Add a wave button
-  - title: Make the button work
+  - title: Pick a random move
   - title: Your turn
-  - title: Show your moves
-  - title: Check the moves
+  - title: Add a you try sound
+  - title: Add a wave button
+  - title: Send your move
+  - title: Add well done and uh oh sounds
+  - title: Show every move
+  - title: Click on your turn
   - title: More buttons
   - title: Keep score
-  - title: Record your sounds
-  - title: Play your sounds
     completion:
       - internal
   - title: Challenges

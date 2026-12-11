@@ -1,52 +1,50 @@
-## Play your sounds
+## More buttons
 
-Make Code Buddy talk.
+Make a button for each move.
 
-You're still working on the **Code Buddy** sprite.
+You're still working on the **Wave sprite**.
+
+![Wave sprite](images/wave-sprite.png){:width="100px"}
 
 ## Step 1
 
-Click on the **Code** tab.
+Right-click on the **Wave sprite** and click **duplicate**.
 
-![The Code tab.](images/code-tab.png){:width="450px"}
+![The duplicate option in the sprite menu.](images/sprite-duplicate.png){:width="250px"}
+
+Do this three times.
 
 ## Step 2
 
-Play `watch me` at the start of Code Buddy's turn.
+Name the new sprites **Jump**, **Blink** and **Dance**.
 
-```blocks3
-when I receive [buddy turn v]
-wait (0.1) seconds
-+start sound (watch me v)
-say [Watch me] for (1) seconds
-```
+![Jump sprite](images/jump-sprite.png){:width="100px"} ![Blink sprite](images/blink-sprite.png){:width="100px"} ![Dance sprite](images/dance-sprite.png){:width="100px"}
 
 ## Step 3
 
-Play your other sounds on the player's turn.
+Change the text on each button to match its name.
+
+## Step 4
+
+Drag the buttons into a row at the bottom of the **Stage**.
+
+## Step 5
+
+In each new button's code, change 'wave' to that button's move.
 
 ```blocks3
-when I receive [player turn v]
-delete all of [player_moves v]
-set [accepting moves v] to [1]
-+start sound (you try v)
-say [You try] for (1) seconds
-wait until <(length of [buddy_moves v]) = (length of [player_moves v])>
-set [accepting moves v] to [0]
-perform_moves [player] :: custom
-if <(buddy_moves :: list) = (player_moves :: list)> then
-change [score v] by (1)
-+start sound (well done v)
-say [Well done] for (1) seconds
-broadcast (buddy turn v)
-else
-+start sound (uh oh v)
-say [You went wrong. Try again] for (2) seconds
-say (join [Your score was ] (score)) for (2) seconds
-broadcast (start v)
+when this sprite clicked
+set size to (100) %
+if <<(accepting moves) = [1]> and <(length of [player_moves v]) < (length of [buddy_moves v])>> then
+add [jump] to [player_moves v]
+change size by (10)
+play sound (Pop v) until done
+change size by (-10)
 end
 ```
 
 ## Now run your code
 
-Play the game. Code Buddy talks to you in your voice.
+Click the **Green Flag** and copy Code Buddy's moves with the buttons to check that each one adds the right move.
+
+![The four buttons in a row.](images/step_14.gif){:width="450px"}

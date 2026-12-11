@@ -1,28 +1,26 @@
-## Check the moves
+## Send your move
 
-Check if the player copied Code Buddy's moves.
+Add the player's move to the `player_moves`{:class="block3variables"} list.
 
-You're still working on the **Code Buddy** sprite.
+You're still working on the **Wave sprite**.
 
-If the moves match, Code Buddy has another turn. If not, the game starts again.
+![Wave sprite](images/wave-sprite.png){:width="100px"}
+
+Add 'wave' to `player_moves`{:class="block3variables"} when the button is clicked.
 
 ```blocks3
-when I receive [player turn v]
-delete all of [player_moves v]
-set [accepting moves v] to [1]
-say [You try] for (1) seconds
-wait until <(length of [buddy_moves v]) = (length of [player_moves v])>
-set [accepting moves v] to [0]
-perform_moves [player] :: custom
-+if <(buddy_moves :: list) = (player_moves :: list)> then
-say [Well done] for (1) seconds
-broadcast (buddy turn v)
-else
-say [You went wrong. Try again] for (2) seconds
-broadcast (start v)
-end
+when this sprite clicked
+set size to (100) %
++add [wave] to [player_moves v]
+change size by (10)
+play sound (Pop v) until done
+change size by (-10)
 ```
 
 ## Now run your code
 
-Copy Code Buddy's wave. Code Buddy adds another move each time you get it right.
+Click the **Green Flag**, then click **Wave** when Code Buddy says 'You try' to check that Code Buddy says 'Well done' or 'You went wrong.
+
+Try again'.
+
+![Code Buddy says Well done after the Wave button is clicked.](images/step_10.gif){:width="450px"}

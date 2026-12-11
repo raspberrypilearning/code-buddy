@@ -1,30 +1,55 @@
-## More buttons
+## Add well done and uh oh sounds
 
-Make a button for each move.
+Record a sound for a right answer and a sound for a wrong one.
 
 ## Step 1
 
-Right-click on the **Wave** sprite and click **duplicate**. Do this three times.
+Click on the **Code Buddy sprite**.
+
+![Code Buddy sprite](images/code-buddy-sprite.png){:width="100px"}
 
 ## Step 2
 
-Rename the new sprites `Jump`, `Blink` and `Dance`. Change the text on each button to match.
+Open the **Sounds** tab.
+
+![The Sounds tab.](images/sounds-tab.png){:width="450px"}
 
 ## Step 3
 
-Drag the buttons into a row. In each button's code, change `wave` to the button's move.
+Record a sound for a right answer.
+
+Give it a name, for example 'well done'.
+
+## Step 4
+
+Record a sound for a wrong answer.
+
+Give it a name, for example 'uh oh'.
+
+> [!TIP]
+>
+> Change your sounds with the buttons under them.
+>
+> ![The sound editor buttons.](images/edit-sound.png){:width="450px"}
+
+## Step 5
+
+Click on the **Code** tab.
+
+Add a `start sound`{:class="block3sound"} block to each part of the `if else`{:class="block3control"} block and choose your sounds.
 
 ```blocks3
-when this sprite clicked
-set size to (100) %
-if <<(accepting moves) = [1]> and <(length of [player_moves v]) < (length of [buddy_moves v])>> then
-add [jump] to [player_moves v]
-change size by (10)
-play sound (Pop v) until done
-change size by (-10)
+if <(buddy_moves :: list) = (player_moves :: list)> then
++start sound (well done v)
+say [Well done] for (1) seconds
+broadcast (buddy turn v)
+else
++start sound (uh oh v)
+say [You went wrong. Try again] for (2) seconds
+broadcast (start v)
 end
 ```
 
 ## Now run your code
 
-Play the game. Copy Code Buddy's moves with all four buttons.
+Click the **Green Flag** and copy the move to check that your 'well done' sound plays.
